@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#board">Перейти к карточкам</a>
+
+  <header class="top">
+    <a class="brand" href="index.html"> Speak!</a>
+    <span class="subtitle">Коммуникационная доска</span>
+    <div class="tools">
+        <button id="large" aria-pressed="false" title="Крупный текст"> 
+            Аа <span>Крупный текст</span>
+        </button>
+
+        <button id="contrast" aria-pressed="false">◐ 
+                <span>Контраст</span>
+        </button>
+
+        <button id="edit" aria-pressed="false">
+            ✎ <span>Редактировать</span>
+        </button>
+    </div>
+
+  </header>
+
+  <main>
+    <section class="composer" aria-labelledby="phrase-title">
+      <div class="section-label">
+        <h2 id="phrase-title">Моя фраза</h2>
+        <span id="word-count">0 слов</span>
+      </div>
+
+      <div class="compose-row">
+        <div id="sentence" class="sentence" role="group" aria-label="Составленная фраза">
+            <span class="placeholder">Выберите карточки, чтобы составить фразу</span>
+        </div>
+        <div class="actions">
+            <button id="backspace" aria-label="Удалить последнее слово" disabled>
+                <span aria-hidden="true">⌫</span>
+                <small>Удалить</small>
+            </button>
+
+            <button id="clear" aria-label="Очистить фразу" disabled>
+                <span aria-hidden="true">×</span>
+                <small>Очистить</small>
+            </button>
+
+            <button id="speak" class="primary" disabled>
+                <span aria-hidden="true">▶</span>
+                <small>Сказать</small>
+            </button>
+        </div>
+      </div>
+      <div class="type-row">
+        <label for="typed">Или введите текст:</label>
+        <input id="typed" placeholder="Напишите свою фразу">
+        <button id="type-add">Добавить</button>
+        <button id="stop">Остановить речь</button>
+      </div>
+    </section>
+    <div class="workspace">
+      <aside class="sidebar">
+        <h2>Разделы</h2>
+        <nav id="categories" aria-label="Категории карточек"></nav>
+        <div class="side-bottom"><button id="add" class="add">＋ Новая карточка</button><label class="setting"><input id="quiet" type="checkbox"> Озвучивать при выборе</label><label class="setting"><input id="focus-speech" type="checkbox"> Читать карточку при фокусе</label></div>
+      </aside>
+      <section id="board" tabindex="-1" class="board" aria-labelledby="board-title">
+        <div class="board-heading">
+          <div>
+            <div class="crumb">ДОСКА ОБЩЕНИЯ</div>
+            <h1 id="board-title">Основные слова</h1>
+          </div><span id="card-count" class="count"></span>
+        </div>
+        <p id="edit-hint" hidden>Выберите карточку для изменения. Можно добавить свои изображения.</p>
+        <div id="cards" class="cards" role="group" aria-label="Карточки коммуникации"></div>
+      </section>
+    </div>
+    <p id="status" class="sr" role="status" aria-live="polite"></p>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <form id="card-form">
+      <h2 id="dialog-title">Новая карточка</h2>
+      <label for="card-text">Слово или фраза</label>
+      <input id="card-text" required maxlength="80" placeholder="Например, хочу гулять">
+      <label for="card-category">Раздел</label>
+      <select id="card-category"></select>
+      <label for="card-image">Своя фотография (необязательно)</label>
+      <input id="card-image" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+      <img id="preview" alt="Предпросмотр изображения" hidden>
+      <p id="form-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" id="remove" hidden>Удалить</button>
+        <button type="button" id="cancel">Отмена</button>
+        <button type="submit" class="primary" id="save">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
