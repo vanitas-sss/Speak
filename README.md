@@ -37,7 +37,7 @@ feelings, and thoughts using visual cards and text-to-speech.
 ## Project Structure
 
 ```text
-govori-board/
+Speak/
 ├── index.html    # Page structure
 ├── style.css     # Styling and responsive layout
 ├── script.js     # Application logic
